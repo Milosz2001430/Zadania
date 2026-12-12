@@ -1,0 +1,7 @@
+#include <utility>
+using namespace std;
+
+void swap_pair(pair<int, int>& p)
+{
+    swap(p.first, p.second);
+}
