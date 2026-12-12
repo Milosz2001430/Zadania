@@ -1,0 +1,88 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <sstream>
+#include <algorithm>
+#include <cctype>
+using namespace std;
+
+string driver(const array<string, 5> data)
+{
+    string result;
+
+    // 1-5: Nazwisko
+    string surname = data[2];
+
+    while (surname.length() < 5)
+        surname += '9';
+
+    result += surname.substr(0, 5);
+
+    // Rozdzielenie daty
+    string day, month, year;
+    stringstream ss(data[3]);
+
+    getline(ss, day, '-');
+    getline(ss, month, '-');
+    getline(ss, year);
+
+    // 6: Cyfra dekady
+    result += year[2];
+
+    // Numer miesiąca
+    transform(month.begin(), month.end(), month.begin(),
+              [](unsigned char c) { return tolower(c); });
+
+    vector<string> months = {
+        "jan", "feb", "mar", "apr", "may", "jun",
+        "jul", "aug", "sep", "oct", "nov", "dec"
+    };
+
+    int monthNum = 0;
+
+    for (int i = 0; i < 12; i++)
+    {
+        if (month.substr(0, 3) == months[i])
+        {
+            monthNum = i + 1;
+            break;
+        }
+    }
+
+    // 7-8: Miesiąc
+    if (data[4] == "F")
+        monthNum += 50;
+
+    if (monthNum < 10)
+        result += '0';
+
+    result += to_string(monthNum);
+
+    // 9-10: Dzień
+    if (day.length() == 1)
+        result += '0';
+
+    result += day;
+
+    // 11: Ostatnia cyfra roku
+    result += year[3];
+
+    // 12: Pierwsza litera imienia
+    result += data[0][0];
+
+    // 13: Pierwsza litera drugiego imienia lub 9
+    if (data[1].empty())
+        result += '9';
+    else
+        result += data[1][0];
+
+    // 14: Zawsze 9
+    result += '9';
+
+    // 15-16: AA
+    result += "AA";
+
+    transform(result.begin(), result.end(), result.begin(),
+              [](unsigned char c) { return toupper(c); });
+
+    return result;
