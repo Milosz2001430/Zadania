@@ -1,0 +1,33 @@
+#include <string>
+using namespace std;
+
+long long nextNumb(long long n)
+{
+    for (long long i = n + 1; i <= 987654321; i++)
+    {
+        if (i % 2 == 0 || i % 3 != 0)
+            continue;
+
+        string s = to_string(i);
+        bool used[10] = {false};
+        bool valid = true;
+
+        for (char c : s)
+        {
+            int digit = c - '0';
+
+            if (used[digit])
+            {
+                valid = false;
+                break;
+            }
+
+            used[digit] = true;
+        }
+
+        if (valid)
+            return i;
+    }
+
+    return -1;
+}
