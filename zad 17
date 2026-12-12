@@ -1,0 +1,18 @@
+#include <vector>
+#include <string>
+#include <cctype>
+using namespace std;
+
+vector<string> capMe(vector<string> arr)
+{
+    for (string& name : arr)
+    {
+        for (char& c : name)
+            c = tolower(c);
+
+        if (!name.empty())
+            name[0] = toupper(name[0]);
+    }
+
+    return arr;
+}
