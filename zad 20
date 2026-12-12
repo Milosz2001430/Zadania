@@ -1,0 +1,25 @@
+#include <string>
+#include <cctype>
+using namespace std;
+
+bool password(const string& str)
+{
+    if (str.length() < 8)
+        return false;
+
+    bool upper = false;
+    bool lower = false;
+    bool digit = false;
+
+    for (char c : str)
+    {
+        if (isupper(c))
+            upper = true;
+        else if (islower(c))
+            lower = true;
+        else if (isdigit(c))
+            digit = true;
+    }
+
+    return upper && lower && digit;
+}
