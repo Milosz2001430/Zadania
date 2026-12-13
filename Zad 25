@@ -1,0 +1,35 @@
+// https://www.codewars.com/kata/56ed20a2c4e5d69155000301
+#include <string>
+using namespace std;
+
+class ScalingSqStrings {
+public:
+    static string scale(string strng, int k, int v) {
+        if (strng.empty()) return "";
+
+        string result = "";
+        string line = "";
+
+        for (char c : strng) {
+            if (c == '\n') {
+                for (int i = 0; i < v; i++) {
+                    result += line + '\n';
+                }
+                line = "";
+            } else {
+                for (int i = 0; i < k; i++) {
+                    line += c;
+                }
+            }
+        }
+
+        for (int i = 0; i < v; i++) {
+            result += line;
+            if (i < v - 1) {
+                result += '\n';
+            }
+        }
+
+        return result;
+    }
+};
