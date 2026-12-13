@@ -1,0 +1,13 @@
+// https://www.codewars.com/kata/58356a94f8358058f30004b5
+#include <string>
+using namespace std;
+
+string flyBy(string lamps, string drone) {
+    int position = drone.find('T');
+
+    for (int i = 0; i <= position && i < lamps.size(); i++) {
+        lamps[i] = 'o';
+    }
+
+    return lamps;
+}
