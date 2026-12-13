@@ -1,0 +1,18 @@
+// https://www.codewars.com/kata/5b190aa7803388ec97000054 
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int tram(int stops, vector<int> descending, vector<int> onboarding) {
+    int passengers = 0;
+    int maxCapacity = 0;
+
+    for (int i = 0; i < stops; i++) {
+        passengers -= descending[i];
+        passengers += onboarding[i];
+
+        maxCapacity = max(maxCapacity, passengers);
+    }
+
+    return maxCapacity;
+}
