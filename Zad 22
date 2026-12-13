@@ -1,0 +1,17 @@
+// https://www.codewars.com/kata/5a523566b3bfa84c2e00010b
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int minSum(vector<int> numbers) {
+    sort(numbers.begin(), numbers.end());
+
+    int sum = 0;
+    int n = numbers.size();
+
+    for (int i = 0; i < n / 2; i++) {
+        sum += numbers[i] * numbers[n - 1 - i];
+    }
+
+    return sum;
+}
