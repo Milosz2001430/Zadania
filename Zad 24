@@ -1,0 +1,14 @@
+// https://www.codewars.com/kata/51f2b4448cadf20ed0000386
+
+#include <string>
+using namespace std;
+
+string replaceAll(string url) {
+    size_t position = url.find('#');
+
+    if (position != string::npos) {
+        url = url.substr(0, position);
+    }
+
+    return url;
+}
