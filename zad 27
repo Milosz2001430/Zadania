@@ -1,0 +1,27 @@
+// https://www.codewars.com/kata/63f3c61dd27f3c07cc7978de
+#include <string>
+using namespace std;
+
+string compare(unsigned short a, unsigned short b) {
+    int a1 = a / 10;
+    int a2 = a % 10;
+    int b1 = b / 10;
+    int b2 = b % 10;
+
+    int matches = 0;
+
+    if (a1 == b1) {
+        matches++;
+        b1 = -1;
+    }
+    else if (a1 == b2) {
+        matches++;
+        b2 = -1;
+    }
+
+    if (a2 == b1 || a2 == b2) {
+        matches++;
+    }
+
+    return to_string(matches * 50) + "%";
+}
