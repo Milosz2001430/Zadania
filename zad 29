@@ -1,0 +1,90 @@
+https://www.codewars.com/kata/5ca24526b534ce0018a137b5
+
+#include <string>
+using namespace std;
+
+string send_message(const string& message) {
+    const string chars[] = {
+        ".,?!", "abc", "def", "ghi", "jkl",
+        "mno", "pqrs", "tuv", "wxyz", "'-+="
+    };
+
+    const char keys[] = {
+        '1', '2', '3', '4', '5',
+        '6', '7', '8', '9', '*'
+    };
+
+    string result;
+    bool upper = false;
+
+    char previousKey = '\0';
+    bool previousHeld = false;
+    bool previousSwitch = false;
+
+    for (char c : message) {
+        bool isLetter = (c >= 'a' && c <= 'z') ||
+                        (c >= 'A' && c <= 'Z');
+
+        bool desiredUpper = c >= 'A' && c <= 'Z';
+
+        char target = c;
+
+        if (desiredUpper)
+            target = c - 'A' + 'a';
+
+        char currentKey = '\0';
+        int presses = 0;
+        bool held = false;
+
+        if (c >= '0' && c <= '9') {
+            currentKey = c;
+            held = true;
+        }
+        else {
+            for (int i = 0; i < 10; ++i) {
+                size_t pos = chars[i].find(target);
+
+                if (pos != string::npos) {
+                    currentKey = keys[i];
+                    presses = static_cast<int>(pos) + 1;
+                    break;
+                }
+            }
+
+            if (c == ' ') {
+                currentKey = '0';
+                presses = 1;
+            }
+        }
+
+        bool switched = false;
+
+        if (isLetter && desiredUpper != upper) {
+            result += '#';
+            upper = desiredUpper;
+            switched = true;
+        }
+
+        if (!held &&
+            currentKey == previousKey &&
+            !previousHeld &&
+            !switched) {
+            result += ' ';
+        }
+
+        if (held) {
+            result += currentKey;
+            result += '-';
+        }
+        else {
+            result.append(presses, currentKey);
+        }
+
+        previousKey = currentKey;
+        previousHeld = held;
+        previousSwitch = switched;
+    }
+
+    return result;
+}
+}
