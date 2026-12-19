@@ -1,0 +1,18 @@
+https://www.codewars.com/kata/545cedaa9943f7fe7b000048
+
+#include <string>
+#include <set>
+#include <cctype>
+using namespace std;
+
+bool is_pangram(const string& s) {
+    set<char> letters;
+
+    for (char c : s) {
+        if (isalpha(static_cast<unsigned char>(c))) {
+            letters.insert(tolower(static_cast<unsigned char>(c)));
+        }
+    }
+
+    return letters.size() == 26;
+}
