@@ -1,0 +1,25 @@
+https://www.codewars.com/kata/54da539698b8a2ad76000228
+
+#include <vector>
+using namespace std;
+
+bool isValidWalk(vector<char> walk) {
+    if (walk.size() != 10)
+        return false;
+
+    int north = 0;
+    int east = 0;
+
+    for (char direction : walk) {
+        if (direction == 'n')
+            north++;
+        else if (direction == 's')
+            north--;
+        else if (direction == 'e')
+            east++;
+        else if (direction == 'w')
+            east--;
+    }
+
+    return north == 0 && east == 0;
+}
